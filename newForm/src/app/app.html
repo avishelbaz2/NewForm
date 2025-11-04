@@ -1,0 +1,46 @@
+<main class="form-main">
+	<div class="card">
+		<h2>טופס משתמש</h2>
+
+		<form #f="ngForm" (ngSubmit)="submit(); f.form.valid ? f.resetForm() : null" novalidate class="user-form">
+			<div class="field">
+				<label for="name">שם</label>
+				<input id="name" name="name" type="text" placeholder="הכנס שם" required minlength="1" [(ngModel)]="name" #nameModel="ngModel" />
+			</div>
+
+			<div class="field">
+				<label for="password">סיסמה</label>
+				<input id="password" name="password" type="password" placeholder="הכנס סיסמה" required minlength="6" [(ngModel)]="password" #passModel="ngModel" />
+
+			</div>
+
+			<div class="field">
+				<label>מגדר</label>
+				<div class="radio-group">
+					<label><input type="radio" name="gender" [(ngModel)]="gender" value="female" /> נקבה</label>
+					<label><input type="radio" name="gender" [(ngModel)]="gender" value="male" /> זכר</label>
+				</div>
+			</div>
+
+			<div class="actions">
+				<button type="submit" [disabled]="f.invalid" class="submit-btn">SUBMIT</button>
+				<button type="button" class="ghost" (click)="clear(f)">נקה</button>
+			</div>
+
+			<!-- Validation hints shown when the form is invalid -->
+			<div *ngIf="f?.invalid" class="hint">
+				<small *ngIf="nameModel?.invalid" style="color:#b45309;display:block">אנא הזן שם</small>
+				<small *ngIf="passModel?.invalid" style="color:#b45309;display:block">הסיסמה חייבת להכיל לפחות 6 תווים</small>
+			</div>
+
+		</form>
+
+		<div *ngIf="submitted" class="result">
+			<h3>נשלח</h3>
+			<p>שם: <strong>{{ submitted.name }}</strong></p>
+			<p>סיסמה: <strong>{{ submitted.password }}</strong></p>
+			<p>מגדר: <strong>{{ submitted.gender }}</strong></p>
+		</div>
+	</div>
+</main>
+
